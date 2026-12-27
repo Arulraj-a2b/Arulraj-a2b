@@ -91,7 +91,8 @@ const TILES = [
   ['siRedux', 'Redux Toolkit'], ['siTailwindcss', 'Tailwind CSS v4'], ['siRadixui', 'Radix UI'], ['siWebpack', 'Module Federation'],
   [null, 'Rspack', 'RS'], [null, 'Playwright', 'PW'], ['siVitest', 'Vitest'], ['siStorybook', 'Storybook'],
   ['siCapacitor', 'Capacitor'], ['siReact', 'React Native'], [null, 'AWS Amplify', 'AWS'], ['siGraphql', 'GraphQL'],
-  ['siApollographql', 'Apollo Client'], ['siClaude', 'Claude Code'],
+  ['siApollographql', 'Apollo Client'], ['siGo', 'Go'], ['siPostgresql', 'PostgreSQL'], ['siApachekafka', 'Kafka'],
+  ['siClaude', 'Claude Code'],
 ];
 
 function tilesHtml(theme) {
@@ -109,7 +110,7 @@ function tilesHtml(theme) {
     return `<div class="tile" style="background:${bg}"><div class="face">${glyph}<div class="label">${label}</div></div></div>`;
   }).join('');
   return `<!doctype html><meta charset="utf-8"><style>${baseCss(t)}
-#stage{width:1600px;background:transparent;padding:8px 0;display:grid;grid-template-columns:repeat(9,1fr);gap:16px}
+#stage{width:1600px;background:transparent;padding:8px 0;display:grid;grid-template-columns:repeat(7,1fr);gap:16px}
 .tile{aspect-ratio:1;border-radius:18px;position:relative;box-shadow:0 18px 30px -18px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.18);transform:perspective(600px) rotateX(6deg) rotateY(-8deg)}
 .tile::before{content:"";position:absolute;inset:0;border-radius:18px;background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,0) 50%,rgba(0,0,0,.2))}
 .face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
@@ -198,7 +199,7 @@ for (const theme of ['dark', 'light']) {
   await shoot(bannerHtml(theme), `banner-v2-${theme}.png`);
   if (si) {
     for (const [key, label, slug, mono] of LINKS) await shoot(pillHtml(theme, label, slug, mono), `link-${key}-${theme}.png`, true);
-    await shoot(tilesHtml(theme), `tiles-v2-${theme}.png`, true);
+    await shoot(tilesHtml(theme), `tiles-v3-${theme}.png`, true);
   }
   for (const [n, title, key] of SECTIONS) await shoot(dividerHtml(theme, n, title), `section-${key}-${theme}.png`, true);
   fs.writeFileSync(path.join(assets, `typed-lines-${theme}.svg`), typingSvg(theme));

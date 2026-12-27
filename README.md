@@ -59,6 +59,7 @@ I quote no speed-up figure, because I have not measured one.
 - **Design system.** More than 90 components with multi-brand theming, shared by our frontends. I designed and built it, and wrote its Model Context Protocol (MCP) server for AI coding tools.
 - **Checkout.** I built the first version of our shared checkout and its payment routing in 2025. With the team, it now serves six purchase categories through five payment routes.
 - **Mobile.** I built the Capacitor shell of our native iOS and Android app, and designed and released an embed SDK for six runtimes.
+- **Backend, planned from the frontend.** I plan the backend architecture behind the features I build, starting from what the frontend needs. With AI coding agents I have contributed Go and gRPC routes, protobuf contracts, PostgreSQL migrations and Kafka consumers, and I reviewed and tested every change.
 - **Quality and delivery.** Playwright tests with accessibility checks, and one GitHub Actions pull-request pipeline for 24 frontend repositories.
 
 <picture>
@@ -68,12 +69,12 @@ I quote no speed-up figure, because I have not measured one.
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/tiles-v2-dark.png">
-    <img src="assets/tiles-v2-light.png" alt="Skill tiles: React 19, TypeScript, Next.js, Vite, Redux Toolkit, Tailwind CSS v4, Radix UI, Module Federation, Rspack, Playwright, Vitest, Storybook, Capacitor, React Native, AWS Amplify, GraphQL, Apollo Client, Claude Code" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/tiles-v3-dark.png">
+    <img src="assets/tiles-v3-light.png" alt="Skill tiles: React 19, TypeScript, Next.js, Vite, Redux Toolkit, Tailwind CSS v4, Radix UI, Module Federation, Rspack, Playwright, Vitest, Storybook, Capacitor, React Native, AWS Amplify, GraphQL, Apollo Client, Go, PostgreSQL, Kafka, Claude Code" width="100%">
   </picture>
 </p>
 
-Also: JavaScript, HTML, CSS, webpack, pnpm and Turborepo, OpenAPI, Jest, React Testing Library, axe-core, GitHub Actions, GitLab CI, Bitbucket Pipelines, Cursor and Codex.
+Go, gRPC, PostgreSQL and Kafka are AI-assisted backend work. Also: JavaScript, HTML, CSS, webpack, pnpm and Turborepo, OpenAPI, Jest, React Testing Library, axe-core, GitHub Actions, GitLab CI, Bitbucket Pipelines, Cursor and Codex.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/section-experience-dark.png">
