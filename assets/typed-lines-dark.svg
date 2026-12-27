@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="48" viewBox="0 0 640 48" role="img" aria-label="Senior Frontend Engineer, Frontend Architect, Micro-frontend &amp; design-system builder, React Native shipper">
-  <style>text{font:500 22px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#4f46e5;letter-spacing:.02em}.caret{fill:#4338ca}.caret{animation:blink 1s steps(2,start) infinite}@keyframes blink{to{opacity:0}}</style>
-  <text x="0" y="32" style="fill:#4338ca;font-size:18px">&gt;</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="48" viewBox="0 0 640 48" role="img" aria-label="Senior Frontend Engineer, Frontend Architect, Micro-frontend &amp; design-system builder, AI agents, under written rules and review">
+  <style>text{font:500 22px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#c7d2fe;letter-spacing:.02em}.caret{fill:#818cf8}.caret{animation:blink 1s steps(2,start) infinite}@keyframes blink{to{opacity:0}}</style>
+  <text x="0" y="32" style="fill:#818cf8;font-size:18px">&gt;</text>
   <g opacity="0">
     <animate attributeName="opacity" calcMode="discrete" values="1;0" keyTimes="0;0.2500" dur="15.2s" repeatCount="indefinite"/>
     <clipPath id="c0"><rect x="24" y="0" height="48" width="0">
@@ -34,11 +34,11 @@
   <g opacity="0">
     <animate attributeName="opacity" calcMode="discrete" values="0;1;0" keyTimes="0;0.7500;1.0000" dur="15.2s" repeatCount="indefinite"/>
     <clipPath id="c3"><rect x="24" y="0" height="48" width="0">
-      <animate attributeName="width" values="0;270;270;0" keyTimes="0;0.237;0.908;1" begin="11.399999999999999s" dur="3.8s" repeatCount="indefinite"/>
+      <animate attributeName="width" values="0;548;548;0" keyTimes="0;0.421;0.908;1" begin="11.399999999999999s" dur="3.8s" repeatCount="indefinite"/>
     </rect></clipPath>
-    <text x="24" y="32" clip-path="url(#c3)">React Native shipper</text>
+    <text x="24" y="32" clip-path="url(#c3)">AI agents, under written rules and review</text>
     <rect class="caret" x="24" y="11" width="2.5" height="26">
-      <animate attributeName="x" values="24;294;294;24" keyTimes="0;0.237;0.908;1" begin="11.399999999999999s" dur="3.8s" repeatCount="indefinite"/>
+      <animate attributeName="x" values="24;572;572;24" keyTimes="0;0.421;0.908;1" begin="11.399999999999999s" dur="3.8s" repeatCount="indefinite"/>
     </rect>
   </g>
 </svg>

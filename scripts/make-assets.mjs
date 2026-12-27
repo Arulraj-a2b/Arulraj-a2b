@@ -11,7 +11,13 @@ import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_CORE || 'playwright-core');
-const si = require(process.env.SIMPLE_ICONS || 'simple-icons');
+// Only the tech tiles and the link pills need the icon set; without it they are left as they are.
+let si = null;
+try {
+  si = require(process.env.SIMPLE_ICONS || 'simple-icons');
+} catch {
+  console.log('simple-icons not found: tiles and link pills are not redrawn');
+}
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const assets = path.join(root, 'assets');
@@ -63,7 +69,7 @@ function bannerHtml(theme) {
       <div class="eyebrow mono">Hello, I'm</div>
       <div class="name display">Arulraj Venkadachalam</div>
       <div class="title display">Senior Frontend Engineer&nbsp;|&nbsp;Frontend Architect</div>
-      <div class="meta">Salem, India · 6+ years · React, TypeScript, micro-frontends, design systems, React Native</div>
+      <div class="meta">Salem, India (UTC+5:30) · 6+ years · React, TypeScript, micro-frontends, design systems, React Native</div>
     </div>
     <img class="lockup" src="${lockup}">
   </div>
@@ -85,8 +91,7 @@ const TILES = [
   ['siRedux', 'Redux Toolkit'], ['siTailwindcss', 'Tailwind CSS v4'], ['siRadixui', 'Radix UI'], ['siWebpack', 'Module Federation'],
   [null, 'Rspack', 'RS'], [null, 'Playwright', 'PW'], ['siVitest', 'Vitest'], ['siStorybook', 'Storybook'],
   ['siCapacitor', 'Capacitor'], ['siReact', 'React Native'], [null, 'AWS Amplify', 'AWS'], ['siGraphql', 'GraphQL'],
-  ['siApollographql', 'Apollo Client'], ['siGo', 'Go'], ['siPostgresql', 'PostgreSQL'], ['siApachekafka', 'Kafka'],
-  ['siNodedotjs', 'Node.js'], ['siClaude', 'Claude Code'],
+  ['siApollographql', 'Apollo Client'], ['siClaude', 'Claude Code'],
 ];
 
 function tilesHtml(theme) {
@@ -104,7 +109,7 @@ function tilesHtml(theme) {
     return `<div class="tile" style="background:${bg}"><div class="face">${glyph}<div class="label">${label}</div></div></div>`;
   }).join('');
   return `<!doctype html><meta charset="utf-8"><style>${baseCss(t)}
-#stage{width:1600px;background:transparent;padding:8px 0;display:grid;grid-template-columns:repeat(11,1fr);gap:16px}
+#stage{width:1600px;background:transparent;padding:8px 0;display:grid;grid-template-columns:repeat(9,1fr);gap:16px}
 .tile{aspect-ratio:1;border-radius:18px;position:relative;box-shadow:0 18px 30px -18px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.18);transform:perspective(600px) rotateX(6deg) rotateY(-8deg)}
 .tile::before{content:"";position:absolute;inset:0;border-radius:18px;background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,0) 50%,rgba(0,0,0,.2))}
 .face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
@@ -115,7 +120,7 @@ body{background:transparent}</style><div id="stage">${cells}</div>`;
 // Typed roles: four phrases revealed left-to-right by a clip rectangle, caret riding its edge, then wiped.
 function typingSvg(theme) {
   const t = T[theme];
-  const phrases = ['Senior Frontend Engineer', 'Frontend Architect', 'Micro-frontend & design-system builder', 'React Native shipper'];
+  const phrases = ['Senior Frontend Engineer', 'Frontend Architect', 'Micro-frontend & design-system builder', 'AI agents, under written rules and review'];
   const cw = 13.2; // monospace advance at 22px
   const slot = 3.8; // seconds per phrase
   const total = slot * phrases.length;
@@ -181,14 +186,22 @@ async function shoot(html, file, transparent = false) {
   console.log('wrote', file);
 }
 
+// GitHub caches images by address, so a file gets a new name when its content changes.
+const SECTIONS = [
+  ['01', 'About me', 'about'],
+  ['02', 'How I work with AI', 'ai'],
+  ['03', 'Selected work', 'work'],
+  ['04', 'Tech stack', 'stack'],
+  ['05', 'Experience', 'experience'],
+];
 for (const theme of ['dark', 'light']) {
-  await shoot(bannerHtml(theme), `banner-${theme}.png`);
-  for (const [key, label, slug, mono] of LINKS) await shoot(pillHtml(theme, label, slug, mono), `link-${key}-${theme}.png`, true);
-  await shoot(tilesHtml(theme), `tiles-${theme}.png`, true);
-  for (const [n, title, key] of [['01', 'About me', 'about'], ['02', 'Key strengths', 'strengths'], ['03', 'Tech stack', 'stack'], ['04', 'Experience', 'experience'], ['05', 'Education', 'education']]) {
-    await shoot(dividerHtml(theme, n, title), `divider-${key}-${theme}.png`, true);
+  await shoot(bannerHtml(theme), `banner-v2-${theme}.png`);
+  if (si) {
+    for (const [key, label, slug, mono] of LINKS) await shoot(pillHtml(theme, label, slug, mono), `link-${key}-${theme}.png`, true);
+    await shoot(tilesHtml(theme), `tiles-v2-${theme}.png`, true);
   }
-  fs.writeFileSync(path.join(assets, `typed-roles-${theme}.svg`), typingSvg(theme));
-  console.log('wrote typed-roles', theme);
+  for (const [n, title, key] of SECTIONS) await shoot(dividerHtml(theme, n, title), `section-${key}-${theme}.png`, true);
+  fs.writeFileSync(path.join(assets, `typed-lines-${theme}.svg`), typingSvg(theme));
+  console.log('wrote typed-lines', theme);
 }
 await browser.close();
