@@ -23,7 +23,7 @@
   <img src="assets/bold-section-about-light.png" alt="01 · About me" width="100%">
 </picture>
 
-I build the frontend behind many products, on web and mobile. I have spent 6+ years in frontend engineering, for e-commerce, recruitment, payments, marketing and rewards, and managed projects for a US client and an Australian client.
+I build the frontend behind many products, on web and mobile. I have spent 6+ years in frontend engineering, for e-commerce, recruitment, payments, marketing and rewards, shipped 6+ iOS and Android apps, and managed projects for a US client and an Australian client.
 
 I am a Senior Software Engineer, Frontend at The Reward Store, where I act as the frontend lead. I designed the micro-frontend platform and the design system that several products run on, and wrote most of both. I own frontend deployment, release our native app to the App Store and Google Play, review pull requests and mentor a junior developer.
 
